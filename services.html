@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Engineering Services | MA KALI ENGINEERING WORKS</title>
+<meta name="description" content="Requirement-focused industrial engineering services by MA KALI ENGINEERING WORKS. Mechanical jobs executed as per drawing or sample, and maintenance support for EOT Cranes, Gear Boxes, and industrial equipment.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#0b3d70;
+    --primary-2:#125b9a;
+    --accent:#4fb3e8;
+    --dark:#102235;
+    --text:#536273;
+    --light:#f4f8fc;
+    --white:#fff;
+    --line:#dce7f1;
+    --shadow:0 18px 50px rgba(11,61,112,.10);
+    --shadow-sm:0 8px 25px rgba(11,61,112,.07);
+    --radius:18px;
+    --transition:.35s cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'Poppins',sans-serif;color:var(--dark);background:#fff;overflow-x:hidden}
+a{text-decoration:none}
+.section-padding{padding:105px 0}
+.bg-light-section{background:var(--light)}
+.section-kicker{
+    display:inline-flex;align-items:center;gap:10px;color:var(--primary-2);
+    font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px
+}
+.section-kicker:before{content:"";width:28px;height:2px;background:var(--accent)}
+.section-kicker.text-light:before{background:var(--accent)}
+.section-title{font-weight:800;line-height:1.15;letter-spacing:-1px;margin:0 0 18px}
+.section-copy{color:var(--text);line-height:1.85;max-width:760px}
+.btn-main,.btn-outline-light-custom{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:50px;padding:0 25px;border-radius:8px;font-weight:600;transition:var(--transition)
+}
+.btn-main{background:var(--primary);color:#fff;border:1px solid var(--primary)}
+.btn-main:hover{background:var(--primary-2);color:#fff;transform:translateY(-2px);box-shadow:0 12px 25px rgba(11,61,112,.22)}
+.btn-outline-light-custom{color:#fff;border:1px solid rgba(255,255,255,.65);background:transparent}
+.btn-outline-light-custom:hover{background:#fff;color:var(--primary);border-color:#fff}
+
+/* Topbar */
+.topbar{background:#082c50;color:#dceafa;font-size:.78rem;padding:8px 0}
+.topbar a{color:#fff}
+.topbar i{color:var(--accent);margin-right:7px}
+
+/* Navbar */
+.navbar{
+    background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(11,61,112,.08);transition:var(--transition)
+}
+.navbar.scrolled{padding:10px 0;box-shadow:0 8px 30px rgba(11,61,112,.10)}
+.navbar-brand{color:var(--primary)!important;line-height:1.15;letter-spacing:.1px;width:100%;display:flex;align-items:center;font-size:1.05rem;font-weight:700}
+.nav-link{color:#24384d!important;font-size:.88rem;font-weight:600;padding:10px 15px!important;position:relative}
+.nav-link:after{content:"";position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+.nav-link:hover,.nav-link.active{color:var(--primary)!important}
+.nav-link:hover:after,.nav-link.active:after{transform:scaleX(1)}
+.navbar-toggler{box-shadow:none!important}
+
+/* Page Hero Banner */
+.page-hero{
+    position:relative;
+    padding:110px 0 85px;
+    background:#0a2d4d;
+    color:#fff;
+    background-image:linear-gradient(90deg,rgba(5,31,55,.94) 0%,rgba(7,48,83,.80) 50%,rgba(5,25,43,.60) 100%), url('img/service-bg.jpg');
+    background-position:center;
+    background-size:cover;
+}
+.page-hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;
+    letter-spacing:2.2px;font-size:.78rem;font-weight:700;color:#bfe9ff;margin-bottom:16px
+}
+.page-hero-eyebrow:before{content:"";width:36px;height:2px;background:var(--accent)}
+.page-hero h1{font-size:clamp(2.3rem,4.5vw,3.8rem);line-height:1.1;font-weight:800;letter-spacing:-1.2px;margin-bottom:18px}
+.page-hero p{font-size:1.04rem;line-height:1.8;color:#e6f0f8;max-width:700px;margin-bottom:28px}
+.breadcrumb-custom{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#b2d5ed;margin:0}
+.breadcrumb-custom a{color:#fff;transition:var(--transition)}
+.breadcrumb-custom a:hover{color:var(--accent)}
+.breadcrumb-custom .separator{color:rgba(255,255,255,.45)}
+
+/* Detailed Service Blocks (Alternating Layout) */
+.service-block{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:42px;
+    box-shadow:var(--shadow-sm);
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+    margin-bottom:40px;
+}
+.service-block:last-child{
+    margin-bottom:0;
+}
+.service-block:hover{
+    box-shadow:var(--shadow);
+    border-color:#c5dced;
+    transform:translateY(-4px);
+}
+.service-img-frame{
+    position:relative;
+    height:100%;
+    min-height:360px;
+    border-radius:calc(var(--radius) - 4px);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    background:#0a3155;
+}
+.service-img-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s ease;
+}
+.service-block:hover .service-img-frame img{
+    transform:scale(1.05);
+}
+.service-img-frame:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(11,61,112,0.1) 0%, rgba(10,34,58,0.7) 100%);
+}
+.service-img-badge{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    z-index:2;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.3);
+    color:#fff;
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:2px;
+    padding:6px 14px;
+    border-radius:6px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.service-content-wrap{
+    padding:10px 15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    height:100%;
+}
+.service-num-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--primary-2);
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+.service-num-badge:before{
+    content:"";
+    width:24px;
+    height:2px;
+    background:var(--accent);
+}
+.service-block-title{
+    font-size:2rem;
+    font-weight:800;
+    letter-spacing:-.6px;
+    color:var(--primary);
+    margin-bottom:14px;
+}
+.service-block-desc{
+    font-size:.96rem;
+    line-height:1.85;
+    color:var(--text);
+    margin-bottom:24px;
+}
+
+/* Service Highlight / Focus Box */
+.service-focus-box{
+    background:var(--light);
+    border:1px solid var(--line);
+    border-left:4px solid var(--primary);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-top:8px;
+}
+.service-focus-label{
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--primary-2);
+    margin-bottom:6px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.service-focus-text{
+    font-size:.92rem;
+    font-weight:600;
+    color:var(--dark);
+    margin:0;
+}
+
+/* Maintenance Items Cards */
+.maint-items-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:12px;
+    margin-top:16px;
+}
+.maint-item-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 18px;
+    background:var(--light);
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-weight:600;
+    font-size:.92rem;
+    color:var(--dark);
+    transition:var(--transition);
+}
+.maint-item-card:hover{
+    background:#fff;
+    border-color:#b8d7ee;
+    box-shadow:0 6px 18px rgba(11,61,112,.08);
+    transform:translateY(-2px);
+}
+.maint-item-icon{
+    width:36px;
+    height:36px;
+    flex:0 0 36px;
+    border-radius:8px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.95rem;
+}
+
+/* Requirement Section Card */
+.req-work-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:45px;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+    overflow:hidden;
+}
+.req-work-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* Process Section */
+.process-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 28px;
+    height:100%;
+    position:relative;
+    transition:var(--transition);
+    box-shadow:var(--shadow-sm);
+}
+.process-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:#c5dced;
+}
+.process-step-num{
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--accent);
+    margin-bottom:12px;
+    display:block;
+}
+.process-icon{
+    width:56px;
+    height:56px;
+    border-radius:12px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.35rem;
+    margin-bottom:20px;
+    transition:var(--transition);
+}
+.process-card:hover .process-icon{
+    background:var(--primary);
+    color:#fff;
+}
+.process-card h3{
+    font-size:1.18rem;
+    font-weight:700;
+    color:var(--dark);
+    margin-bottom:10px;
+}
+.process-card p{
+    font-size:.9rem;
+    line-height:1.75;
+    color:var(--text);
+    margin:0;
+}
+
+/* CTA Banner */
+.cta-banner{
+    background:linear-gradient(90deg,rgba(5,31,55,.94) 0%,rgba(7,48,83,.88) 50%,rgba(11,61,112,.92) 100%), url('img/service-bg.jpg') center/cover no-repeat;
+    color:#fff;border-radius:var(--radius);padding:55px 45px;position:relative;overflow:hidden;box-shadow:var(--shadow)
+}
+.cta-banner:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-60px;top:-60px;pointer-events:none}
+.cta-banner h2{font-size:clamp(1.75rem,3vw,2.4rem);font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.cta-banner p{color:#dceafa;font-size:1rem;line-height:1.8;max-width:620px;margin-bottom:28px}
+.contact-item{display:flex;gap:15px;margin-top:22px;position:relative;z-index:2;align-items:flex-start}
+.contact-icon{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#9bdcff}
+.contact-item small{display:block;color:#a9c4da;font-size:.76rem;margin-bottom:2px}
+.contact-item a,.contact-item span{color:#fff;font-size:.9rem}
+.contact-item a:hover{color:#9bdcff}
+
+/* Footer */
+.footer{background:#061d33;color:#9fb4c8;padding:65px 0 0}
+.footer h5{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:22px}
+.footer p,.footer li,.footer a{font-size:.82rem;line-height:1.8;color:#9fb4c8}
+.footer a:hover{color:#8fd5f6}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin-bottom:7px}
+.footer-bottom{margin-top:45px;padding:20px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.75rem;color:#7990a4}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Floating widgets */
+.social-sticky{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:1050;display:flex;flex-direction:column;align-items:center;gap:8px}
+.social-sticky a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.88rem;box-shadow:0 4px 12px rgba(11,61,112,.18);transition:var(--transition)}
+.social-sticky a:hover{background:var(--primary-2);color:#fff;transform:translateX(-4px)}
+.back-to-top{position:fixed;right:16px;bottom:20px;z-index:1051;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--primary-2);color:#fff;box-shadow:0 5px 16px rgba(11,61,112,.24);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,background-color .25s ease}
+.back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+/* Responsive */
+@media(max-width:991.98px){
+    .navbar{padding:12px 0}
+    .navbar-collapse{padding:14px 0 4px}
+    .nav-link{padding:11px 0!important}
+    .nav-link:after{left:0;right:auto;width:35px}
+    .navbar-brand{width:61%}
+    .page-hero{padding:80px 0 60px}
+    .service-block{padding:28px}
+    .service-img-frame{min-height:280px;margin-bottom:24px}
+    .cta-banner{padding:40px 28px}
+}
+@media(max-width:767.98px){
+    .topbar{display:none}
+    .section-padding{padding:75px 0}
+    .page-hero h1{font-size:2.2rem}
+    .page-hero p{font-size:.94rem}
+    .service-block-title{font-size:1.65rem}
+    .social-sticky{top:auto;right:12px;bottom:82px;transform:none;flex-direction:row;gap:6px}
+    .social-sticky a{width:34px;height:34px;background:#fff;border-color:var(--line);color:var(--primary);box-shadow:0 3px 12px rgba(11,61,112,.17)}
+    .social-sticky a:hover{transform:translateY(-3px)}
+    .back-to-top{right:14px;bottom:18px;width:46px;height:46px}
+}
+@media(max-width:575.98px){
+    .page-hero h1{font-size:1.95rem}
+    .service-block{padding:20px}
+    .req-work-card{padding:26px 20px}
+    .maint-items-grid{grid-template-columns:1fr}
+    .navbar-brand{width:61%}
+    .btn-main,.btn-outline-light-custom{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+            <span><i class="fas fa-location-dot"></i>Madhya Khalia (Kona More), Howrah - 711114</span>
+            <div class="d-flex flex-wrap gap-4">
+                <a href="mailto:chittaranjannaskar2015@gmail.com"><i class="fas fa-envelope"></i>chittaranjannaskar2015@gmail.com</a>
+                <a href="tel:+919903258251"><i class="fas fa-phone"></i>+91 9903258251</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="img/logo.png" alt="MA KALI ENGINEERING WORKS" style="height:69px;object-fit:contain;margin-right:10px">
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars fs-4" style="color:#0b3d70"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="manufacturing.html">Manufacturing</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- Services Hero Section -->
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-eyebrow">Industrial Engineering Services</div>
+        <h1>Engineering Services Built Around Your Requirements</h1>
+        <p>Mechanical jobs, industrial maintenance and related engineering requirements handled according to the specifications provided by the client.</p>
+        <div class="breadcrumb-custom">
+            <a href="index.html"><i class="fas fa-house me-1"></i>Home</a>
+            <span class="separator">/</span>
+            <span class="text-white fw-semibold">Services</span>
+        </div>
+    </div>
+</section>
+
+<!-- Services Introduction -->
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-kicker">OUR SERVICES</span>
+            <h2 class="section-title">Focused Engineering Services</h2>
+            <p class="section-copy">MA KALI ENGINEERING WORKS provides requirement-focused engineering services covering mechanical jobs and industrial maintenance requirements. Work is carried out according to drawings, samples or specified requirements wherever applicable.</p>
+        </div>
+
+        <!-- Detailed Services Section (Alternating 2 Large Service Blocks) -->
+        <div class="services-wrapper">
+            <!-- SERVICE 01 — MECHANICAL JOBS (Image LEFT, Content RIGHT) -->
+            <article class="service-block reveal" id="mechanical-jobs">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6">
+                        <div class="service-img-frame">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=85&w=1000" alt="Mechanical Jobs Execution">
+                            <div class="service-img-badge">
+                                <i class="fas fa-gears"></i> MECHANICAL ENGINEERING
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="service-content-wrap">
+                            <span class="service-num-badge">01 / MECHANICAL SERVICES</span>
+                            <h3 class="service-block-title">Mechanical Jobs</h3>
+                            <p class="service-block-desc">All types of Mechanical jobs as per drawing or sample given by client.</p>
+
+                            <div class="service-focus-box">
+                                <div class="service-focus-label">
+                                    <i class="fas fa-drafting-compass"></i> Service Focus
+                                </div>
+                                <p class="service-focus-text">As per drawing or sample provided by the client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SERVICE 02 — MAINTENANCE (Content LEFT, Image RIGHT) -->
+            <article class="service-block reveal" id="maintenance">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 order-lg-2">
+                        <div class="service-img-frame">
+                            <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?auto=format&fit=crop&q=85&w=1000" alt="Industrial Equipment Maintenance">
+                            <div class="service-img-badge">
+                                <i class="fas fa-screwdriver-wrench"></i> INDUSTRIAL MAINTENANCE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-lg-1">
+                        <div class="service-content-wrap">
+                            <span class="service-num-badge">02 / MAINTENANCE SUPPORT</span>
+                            <h3 class="service-block-title">Maintenance</h3>
+                            <p class="service-block-desc">Maintenance support for critical industrial equipment based on the service requirements provided by clients.</p>
+
+                            <div class="service-focus-label mb-2">
+                                <i class="fas fa-list-check"></i> Maintenance Areas
+                            </div>
+                            <div class="maint-items-grid">
+                                <div class="maint-item-card">
+                                    <div class="maint-item-icon"><i class="fas fa-industry"></i></div>
+                                    <span>EOT Crane</span>
+                                </div>
+                                <div class="maint-item-card">
+                                    <div class="maint-item-icon"><i class="fas fa-gear"></i></div>
+                                    <span>Gear Boxes, ETC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Requirement-Based Work Section -->
+<section class="section-padding bg-light-section">
+    <div class="container">
+        <div class="req-work-card reveal">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="section-kicker">CLIENT REQUIREMENTS</span>
+                    <h2 class="section-title">Work Defined by Your Requirement</h2>
+                    <p class="section-copy mb-0">Mechanical jobs can be undertaken according to the drawing or sample supplied by the client, while maintenance requirements can cover specified industrial equipment such as EOT Cranes and Gear Boxes.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="contact.html" class="btn-main"><i class="fas fa-envelope"></i> Discuss Requirement</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Process Visual -->
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <span class="section-kicker">WORK APPROACH</span>
+            <h2 class="section-title">Structured Service Execution</h2>
+            <p class="section-copy mx-auto">A requirement-led workflow designed around drawings, samples, and industrial maintenance parameters.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Step 01 -->
+            <div class="col-lg-4 reveal">
+                <div class="process-card">
+                    <span class="process-step-num">01 / STAGE</span>
+                    <div class="process-icon"><i class="fas fa-file-invoice"></i></div>
+                    <h3>01 — Requirement</h3>
+                    <p>Understand the drawing, sample or specified requirement.</p>
+                </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="col-lg-4 reveal">
+                <div class="process-card">
+                    <span class="process-step-num">02 / STAGE</span>
+                    <div class="process-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>02 — Engineering Work</h3>
+                    <p>Carry out the required mechanical or maintenance work.</p>
+                </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="col-lg-4 reveal">
+                <div class="process-card">
+                    <span class="process-step-num">03 / STAGE</span>
+                    <div class="process-icon"><i class="fas fa-circle-check"></i></div>
+                    <h3>03 — Requirement-Based Delivery</h3>
+                    <p>Provide the required work according to the stated requirement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section id="contact" class="section-padding bg-light-section">
+    <div class="container">
+        <div class="cta-banner reveal">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="section-kicker text-light">Get In Touch</span>
+                    <h2>Have an Engineering Requirement?</h2>
+                    <p>Get in touch with MA KALI ENGINEERING WORKS for your mechanical or maintenance requirement.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="tel:+919903258251" class="btn-main"><i class="fas fa-phone"></i> Contact Us</a>
+                        <a href="manufacturing.html" class="btn-outline-light-custom"><i class="fas fa-industry"></i> View Manufacturing</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="p-3">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <small>Works &amp; Office</small>
+                                <span>Madhya Khalia (Kona More), Howrah - 711114</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <small>Email Address</small>
+                                <a href="mailto:chittaranjannaskar2015@gmail.com">chittaranjannaskar2015@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <small>Phone Number</small>
+                                <a href="tel:+919903258251">+91 9903258251</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Floating Widgets -->
+<div class="social-sticky" aria-label="Social media links">
+    <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/919903258251" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <a href="index.html">
+                    <img src="img/logo-foot.png" alt="MA KALI ENGINEERING WORKS" style="height: 100px;object-fit:contain;margin-bottom:15px">
+                </a>
+                <p>Industrial manufacturing, mechanical jobs, electrical motor work and maintenance requirements based on supplied specifications.</p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="manufacturing.html">Manufacturing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Manufacturing</h5>
+                <ul class="footer-links">
+                    <li><a href="manufacturing.html#railways">Railways</a></li>
+                    <li><a href="manufacturing.html#colliery">Colliery</a></li>
+                    <li><a href="manufacturing.html#ntpc">NTPC</a></li>
+                    <li><a href="manufacturing.html#electrical">Electrical</a></li>
+                    <li><a href="manufacturing.html#rubber">Rubber</a></li>
+                    <li><a href="manufacturing.html#cast-iron">Cast Iron</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li>
+                        <i class="fas fa-phone-alt me-2"></i>
+                        <a href="tel:+919903258251">+91 9903258251</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope me-2"></i>
+                        <a href="mailto:chittaranjannaskar2015@gmail.com">
+                            chittaranjannaskar2015@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Madhya Khalia (Kona More),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Howrah - 711114
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">© 2026 MA KALI ENGINEERING WORKS. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('mainNavbar');
+    const collapseEl = document.getElementById('navbarNav');
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateNavbar(){
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+        backToTop.classList.toggle('show', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', updateNavbar, {passive:true});
+    updateNavbar();
+
+    backToTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if(window.innerWidth < 992){
+                const bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
+                if(bsCollapse) bsCollapse.hide();
+            }
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('show');
+        });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | MA KALI ENGINEERING WORKS - Engineering Experience Since 1982</title>
+<meta name="description" content="Learn about MA KALI ENGINEERING WORKS. Founded in 1982 by Sanatan Das and led by Chittaranjan Das, providing mechanical jobs, industrial components, and engineering solutions in Howrah.">
+<meta name="keywords" content="MA KALI ENGINEERING WORKS, About Us, Sanatan Das, Chittaranjan Das, Howrah Engineering, Mechanical Jobs, Industrial Components, Railways, Colliery, NTPC">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#0b3d70;
+    --primary-2:#125b9a;
+    --accent:#4fb3e8;
+    --accent-light:#e9f6fd;
+    --dark:#102235;
+    --text:#536273;
+    --light:#f4f8fc;
+    --white:#fff;
+    --line:#dce7f1;
+    --shadow:0 18px 50px rgba(11,61,112,.10);
+    --shadow-sm:0 8px 25px rgba(11,61,112,.07);
+    --shadow-lg:0 24px 60px rgba(11,61,112,.14);
+    --radius:18px;
+    --transition:.35s cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'Poppins',sans-serif;color:var(--dark);background:#fff;overflow-x:hidden}
+a{text-decoration:none}
+.section-padding{padding:105px 0}
+.bg-light-section{background:var(--light)}
+.section-kicker{
+    display:inline-flex;align-items:center;gap:10px;color:var(--primary-2);
+    font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px
+}
+.section-kicker:before{content:"";width:28px;height:2px;background:var(--accent)}
+.section-kicker.text-light:before{background:var(--accent)}
+.section-title{font-weight:800;line-height:1.15;letter-spacing:-1px;margin:0 0 18px}
+.section-copy{color:var(--text);line-height:1.85;max-width:760px}
+.btn-main,.btn-outline-light-custom{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:50px;padding:0 25px;border-radius:8px;font-weight:600;transition:var(--transition);border:none;cursor:pointer
+}
+.btn-main{background:var(--primary);color:#fff;border:1px solid var(--primary)}
+.btn-main:hover{background:var(--primary-2);color:#fff;transform:translateY(-2px);box-shadow:0 12px 25px rgba(11,61,112,.22)}
+.btn-outline-light-custom{color:#fff;border:1px solid rgba(255,255,255,.65);background:transparent}
+.btn-outline-light-custom:hover{background:#fff;color:var(--primary);border-color:#fff}
+
+/* Topbar */
+.topbar{background:#082c50;color:#dceafa;font-size:.78rem;padding:8px 0}
+.topbar a{color:#fff;transition:var(--transition)}
+.topbar a:hover{color:var(--accent)}
+.topbar i{color:var(--accent);margin-right:7px}
+
+/* Navbar */
+.navbar{
+    background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(11,61,112,.08);transition:var(--transition)
+}
+.navbar.scrolled{padding:10px 0;box-shadow:0 8px 30px rgba(11,61,112,.10)}
+.navbar-brand{color:var(--primary)!important;line-height:1.15;letter-spacing:.1px;display:flex;align-items:center;font-size:1.05rem;font-weight:700}
+.nav-link{color:#24384d!important;font-size:.88rem;font-weight:600;padding:10px 15px!important;position:relative}
+.nav-link:after{content:"";position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+.nav-link:hover,.nav-link.active{color:var(--primary)!important}
+.nav-link:hover:after,.nav-link.active:after{transform:scaleX(1)}
+.navbar-toggler{box-shadow:none!important}
+
+/* Page Hero Banner */
+.page-hero{
+    position:relative;
+    padding:110px 0 85px;
+    background:#0a2d4d;
+    color:#fff;
+    background-image:linear-gradient(90deg,rgba(5,31,55,.94) 0%,rgba(7,48,83,.80) 50%,rgba(5,25,43,.60) 100%), url('img/service-bg.jpg');
+    background-position:center;
+    background-size:cover;
+}
+.page-hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;
+    letter-spacing:2.2px;font-size:.78rem;font-weight:700;color:#bfe9ff;margin-bottom:16px
+}
+.page-hero-eyebrow:before{content:"";width:36px;height:2px;background:var(--accent)}
+.page-hero h1{font-size:clamp(2.3rem,4.5vw,3.8rem);line-height:1.1;font-weight:800;letter-spacing:-1.2px;margin-bottom:18px}
+.page-hero p{font-size:1.04rem;line-height:1.8;color:#e6f0f8;max-width:740px;margin-bottom:28px}
+.breadcrumb-custom{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#b2d5ed;margin:0}
+.breadcrumb-custom a{color:#fff;transition:var(--transition)}
+.breadcrumb-custom a:hover{color:var(--accent)}
+.breadcrumb-custom .separator{color:rgba(255,255,255,.45)}
+
+/* About Visual Frame */
+.about-frame{position:relative;padding:0 28px 28px 0}
+.about-frame img{width:100%;height:490px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-frame:after{content:"";position:absolute;right:0;bottom:0;width:58%;height:58%;border:2px solid #b8d7ee;border-radius:var(--radius);z-index:-1}
+.about-frame-badge{
+    position:absolute;bottom:48px;left:24px;z-index:2;
+    background:rgba(11,61,112,.92);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.25);border-radius:12px;
+    padding:14px 20px;color:#fff;box-shadow:var(--shadow-sm);
+    display:flex;align-items:center;gap:14px;
+}
+.about-frame-badge i{font-size:1.8rem;color:var(--accent)}
+.about-frame-badge .badge-title{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;color:#bfe9ff;font-weight:700}
+.about-frame-badge .badge-val{font-size:1.1rem;font-weight:800;color:#fff}
+
+/* Focus / Highlight Box */
+.service-focus-box{
+    background:var(--light);
+    border:1px solid var(--line);
+    border-left:4px solid var(--primary);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-top:20px;
+}
+.service-focus-label{
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--primary-2);
+    margin-bottom:6px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.service-focus-text{
+    font-size:.92rem;
+    font-weight:600;
+    color:var(--dark);
+    line-height:1.7;
+    margin:0;
+}
+
+/* Timeline / Journey Cards */
+.journey-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 26px;
+    height:100%;
+    position:relative;
+    transition:var(--transition);
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+}
+.journey-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:#c5dced;
+}
+.journey-step-num{
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--accent);
+    margin-bottom:12px;
+    display:block;
+    text-transform:uppercase;
+}
+.journey-icon{
+    width:56px;
+    height:56px;
+    border-radius:12px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.35rem;
+    margin-bottom:20px;
+    transition:var(--transition);
+}
+.journey-card:hover .journey-icon{
+    background:var(--primary);
+    color:#fff;
+}
+.journey-card h3{
+    font-size:1.18rem;
+    font-weight:700;
+    color:var(--dark);
+    margin-bottom:10px;
+}
+.journey-card p{
+    font-size:.9rem;
+    line-height:1.75;
+    color:var(--text);
+    margin:0;
+}
+
+/* Expertise Cards */
+.req-work-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:42px;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+    overflow:hidden;
+    height:100%;
+}
+.req-work-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
+}
+.expertise-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:.75rem;
+    font-weight:700;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    color:var(--primary-2);
+    margin-bottom:10px;
+}
+.expertise-title{
+    font-size:1.45rem;
+    font-weight:700;
+    color:var(--primary);
+    margin-bottom:14px;
+}
+.expertise-desc{
+    font-size:.92rem;
+    line-height:1.8;
+    color:var(--text);
+    margin-bottom:24px;
+}
+
+/* Items Grid */
+.maint-items-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:12px;
+}
+.maint-item-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 18px;
+    background:var(--light);
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-weight:600;
+    font-size:.92rem;
+    color:var(--dark);
+    transition:var(--transition);
+}
+.maint-item-card:hover{
+    background:#fff;
+    border-color:#b8d7ee;
+    box-shadow:0 6px 18px rgba(11,61,112,.08);
+    transform:translateY(-2px);
+}
+.maint-item-icon{
+    width:36px;
+    height:36px;
+    flex:0 0 36px;
+    border-radius:8px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.95rem;
+}
+
+/* Sector / Service Cards */
+.sector-card{
+    height:100%;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 28px;
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+}
+.sector-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:var(--primary);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:var(--transition);
+}
+.sector-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:#c5dced;
+}
+.sector-card:hover:before{
+    transform:scaleX(1);
+}
+.sector-icon{
+    width:54px;
+    height:54px;
+    border-radius:12px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    margin-bottom:20px;
+    transition:var(--transition);
+}
+.sector-card:hover .sector-icon{
+    background:var(--primary);
+    color:#fff;
+}
+.sector-card h3{
+    font-size:1.16rem;
+    font-weight:700;
+    margin-bottom:10px;
+    color:var(--dark);
+}
+.sector-card p{
+    font-size:.88rem;
+    line-height:1.75;
+    color:var(--text);
+    margin:0;
+}
+
+/* Values Cards */
+.value-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 24px;
+    height:100%;
+    transition:var(--transition);
+    box-shadow:var(--shadow-sm);
+    position:relative;
+}
+.value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:#c5dced;
+}
+.value-icon{
+    width:52px;
+    height:52px;
+    border-radius:12px;
+    background:#eaf4fc;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.25rem;
+    margin-bottom:18px;
+    transition:var(--transition);
+}
+.value-card:hover .value-icon{
+    background:var(--primary);
+    color:#fff;
+}
+.value-card h3{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--dark);
+    margin-bottom:10px;
+}
+.value-card p{
+    font-size:.88rem;
+    line-height:1.75;
+    color:var(--text);
+    margin:0;
+}
+
+/* CTA Banner */
+.cta-banner{
+    background:linear-gradient(90deg,rgba(5,31,55,.94) 0%,rgba(7,48,83,.88) 50%,rgba(11,61,112,.92) 100%), url('img/service-bg.jpg') center/cover no-repeat;
+    color:#fff;border-radius:var(--radius);padding:55px 45px;position:relative;overflow:hidden;box-shadow:var(--shadow)
+}
+.cta-banner:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-60px;top:-60px;pointer-events:none}
+.cta-banner h2{font-size:clamp(1.75rem,3vw,2.4rem);font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.cta-banner p{color:#dceafa;font-size:1rem;line-height:1.8;max-width:620px;margin-bottom:28px}
+.contact-item{display:flex;gap:15px;margin-top:22px;position:relative;z-index:2;align-items:flex-start}
+.contact-icon{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#9bdcff}
+.contact-item small{display:block;color:#a9c4da;font-size:.76rem;margin-bottom:2px}
+.contact-item a,.contact-item span{color:#fff;font-size:.9rem}
+.contact-item a:hover{color:#9bdcff}
+
+/* Footer */
+.footer{background:#061d33;color:#9fb4c8;padding:65px 0 0}
+.footer h5{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:22px}
+.footer p,.footer li,.footer a{font-size:.82rem;line-height:1.8;color:#9fb4c8}
+.footer a:hover{color:#8fd5f6}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin-bottom:7px}
+.footer-bottom{margin-top:45px;padding:20px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.75rem;color:#7990a4}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Floating widgets */
+.social-sticky{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:1050;display:flex;flex-direction:column;align-items:center;gap:8px}
+.social-sticky a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.88rem;box-shadow:0 4px 12px rgba(11,61,112,.18);transition:var(--transition)}
+.social-sticky a:hover{background:var(--primary-2);color:#fff;transform:translateX(-4px)}
+.back-to-top{position:fixed;right:16px;bottom:20px;z-index:1051;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--primary-2);color:#fff;box-shadow:0 5px 16px rgba(11,61,112,.24);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,background-color .25s ease}
+.back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+/* Responsive */
+@media(max-width:991.98px){
+    .navbar{padding:12px 0}
+    .navbar-collapse{padding:14px 0 4px}
+    .nav-link{padding:11px 0!important}
+    .nav-link:after{left:0;right:auto;width:35px}
+    .navbar-brand{width:61%}
+    .page-hero{padding:80px 0 60px}
+    .about-frame{margin-bottom:35px;padding-right:15px;padding-bottom:15px}
+    .about-frame img{height:380px}
+    .cta-banner{padding:40px 28px}
+}
+@media(max-width:767.98px){
+    .topbar{display:none}
+    .section-padding{padding:75px 0}
+    .page-hero h1{font-size:2.2rem}
+    .page-hero p{font-size:.94rem}
+    .about-frame img{height:320px}
+    .about-frame-badge{bottom:25px;left:15px;padding:10px 14px}
+    .about-frame-badge i{font-size:1.4rem}
+    .req-work-card{padding:28px 20px}
+    .maint-items-grid{grid-template-columns:1fr}
+    .social-sticky{top:auto;right:12px;bottom:82px;transform:none;flex-direction:row;gap:6px}
+    .social-sticky a{width:34px;height:34px;background:#fff;border-color:var(--line);color:var(--primary);box-shadow:0 3px 12px rgba(11,61,112,.17)}
+    .social-sticky a:hover{transform:translateY(-3px)}
+    .back-to-top{right:14px;bottom:18px;width:46px;height:46px}
+}
+@media(max-width:575.98px){
+    .page-hero h1{font-size:1.95rem}
+    .navbar-brand{width:61%}
+    .btn-main,.btn-outline-light-custom{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+            <span><i class="fas fa-location-dot"></i>Madhya Khalia (Kona More), Howrah - 711114</span>
+            <div class="d-flex flex-wrap gap-4">
+                <a href="mailto:chittaranjannaskar2015@gmail.com"><i class="fas fa-envelope"></i>chittaranjannaskar2015@gmail.com</a>
+                <a href="tel:+919903258251"><i class="fas fa-phone"></i>+91 9903258251</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="img/logo.png" alt="MA KALI ENGINEERING WORKS" style="height:69px;object-fit:contain;margin-right:10px">
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars fs-4" style="color:#0b3d70"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="manufacturing.html">Manufacturing</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- About Hero Section -->
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-eyebrow">About MA KALI ENGINEERING WORKS</div>
+        <h1>Engineering Experience Since 1982</h1>
+        <p>Four decades of practical engineering, precision machining, and industrial component manufacturing built upon dimensional accuracy, responsibility, and dependable execution.</p>
+        <div class="breadcrumb-custom">
+            <a href="index.html"><i class="fas fa-house me-1"></i>Home</a>
+            <span class="separator">/</span>
+            <span class="text-white fw-semibold">About Us</span>
+        </div>
+    </div>
+</section>
+
+<!-- Company Introduction Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal">
+                <div class="about-frame">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=85&w=1000" alt="Precision mechanical engineering workshop">
+                    <div class="about-frame-badge">
+                        <i class="fas fa-industry"></i>
+                        <div>
+                            <div class="badge-title">ESTABLISHED</div>
+                            <div class="badge-val">Since 1982 · Howrah</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 reveal">
+                <span class="section-kicker">Company Introduction</span>
+                <h2 class="section-title">Rooted in Engineering Tradition, Driven by Precision</h2>
+                <p class="section-copy">Since 1982, our company was built by my father, <strong>Sanatan Das</strong>. Till now, the company is running under me as the present proprietor, <strong>Chittaranjan Das</strong>.</p>
+                <p class="section-copy">At first, our company was doing third-party jobs in Howrah. With time and experience, we expanded our work and started undertaking direct first-party jobs.</p>
+                <p class="section-copy">Today, we work with different industrial sectors and undertake various types of engineering and mechanical jobs across core verticals.</p>
+                
+                <div class="service-focus-box">
+                    <div class="service-focus-label">
+                        <i class="fas fa-check-circle"></i> Our Quality &amp; Delivery Commitment
+                    </div>
+                    <p class="service-focus-text">We are committed to completing every job responsibly, maintaining proper dimensions and specifications, and ensuring timely delivery.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Journey Section -->
+<section class="section-padding bg-light-section">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-kicker">Our Journey</span>
+            <h2 class="section-title">The Evolution Since 1982</h2>
+            <p class="section-copy">From our foundational machining roots in the industrial belt of Howrah to direct engineering execution for major industrial sectors.</p>
+        </div>
+
+        <div class="row g-4 reveal">
+            <!-- Step 1 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="journey-card">
+                    <span class="journey-step-num">Step 01 · 1982</span>
+                    <div class="journey-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Founded by Sanatan Das</h3>
+                    <p>Established in 1982 in Howrah, laying the foundation of practical mechanical craftsmanship and dimensional discipline.</p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="journey-card">
+                    <span class="journey-step-num">Step 02 · Early Phase</span>
+                    <div class="journey-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Third-Party Jobs in Howrah</h3>
+                    <p>Developed extensive technical capabilities and hands-on machining expertise through third-party engineering jobs in Howrah.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="journey-card">
+                    <span class="journey-step-num">Step 03 · Expansion</span>
+                    <div class="journey-icon">
+                        <i class="fas fa-arrow-trend-up"></i>
+                    </div>
+                    <h3>Direct First-Party Jobs</h3>
+                    <p>With time and proven experience, expanded operations to undertake direct first-party contracts and high-spec industrial projects.</p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="journey-card">
+                    <span class="journey-step-num">Step 04 · Present</span>
+                    <div class="journey-icon">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Under Chittaranjan Das</h3>
+                    <p>Operating today under present proprietor Chittaranjan Das, catering to multi-sector mechanical and engineering requirements.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Expertise Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-kicker">Our Expertise</span>
+            <h2 class="section-title">Mechanical &amp; Industrial Capabilities</h2>
+            <p class="section-copy">Undertaking precision mechanical jobs and dealing with critical industrial components and equipment executed strictly as per drawings or samples.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Mechanical Jobs -->
+            <div class="col-lg-6 reveal">
+                <div class="req-work-card">
+                    <div class="expertise-kicker">
+                        <i class="fas fa-gears"></i> Capabilities
+                    </div>
+                    <h3 class="expertise-title">Mechanical Jobs</h3>
+                    <p class="expertise-desc">We undertake various types of mechanical jobs manufactured to client specifications, maintaining proper dimensions, surface finish, and exact tolerances.</p>
+                    
+                    <div class="maint-items-grid">
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-shield-halved"></i></div>
+                            <span>Wear Plates</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-circle-dot"></i></div>
+                            <span>Bushes</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-bolt"></i></div>
+                            <span>Nuts &amp; Bolts</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-screwdriver"></i></div>
+                            <span>Different Types of Pins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industrial Components & Equipment -->
+            <div class="col-lg-6 reveal">
+                <div class="req-work-card">
+                    <div class="expertise-kicker">
+                        <i class="fas fa-industry"></i> Components &amp; Equipment
+                    </div>
+                    <h3 class="expertise-title">Industrial Components &amp; Equipment</h3>
+                    <p class="expertise-desc">We also deal with, service, and supply heavy-duty industrial components and mechanical assemblies essential for continuous industrial operations.</p>
+                    
+                    <div class="maint-items-grid">
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-gears"></i></div>
+                            <span>Gear Boxes</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-ring"></i></div>
+                            <span>Pillow Block Bearings</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-wrench"></i></div>
+                            <span>Bench Vices</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-anchor"></i></div>
+                            <span>J-Hooks</span>
+                        </div>
+                        <div class="maint-item-card">
+                            <div class="maint-item-icon"><i class="fas fa-arrows-up-down"></i></div>
+                            <span>Jacks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industries / Sectors We Serve -->
+<section class="section-padding bg-light-section">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-kicker">Sectors We Serve</span>
+            <h2 class="section-title">Industries Across Our Work Portfolio</h2>
+            <p class="section-copy">Today, our work includes projects related to diverse industrial sectors, delivering reliable engineering and mechanical solutions.</p>
+        </div>
+
+        <div class="row g-4 reveal">
+            <!-- Sector 1: Railways -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <h3>Railways</h3>
+                    <p>Projects related to railway components, valves, wear plates, gear attachments, and specialized railway mechanical items.</p>
+                </div>
+            </div>
+
+            <!-- Sector 2: Collieries -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Collieries</h3>
+                    <p>Engineering work and fabrication for mining operations, including different types of terminal boxes and equipment spares.</p>
+                </div>
+            </div>
+
+            <!-- Sector 3: Electric Motors -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-bolt-lightning"></i>
+                    </div>
+                    <h3>Electric Motors</h3>
+                    <p>Projects and work related to manufacturing, assembly, and repairing of electrical motors in standard and non-standard configurations.</p>
+                </div>
+            </div>
+
+            <!-- Sector 4: Mechanical Jobs -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-gears"></i>
+                    </div>
+                    <h3>Mechanical Jobs</h3>
+                    <p>Comprehensive custom mechanical jobs executed with precision according to client-supplied drawings or physical samples.</p>
+                </div>
+            </div>
+
+            <!-- Sector 5: NTPC -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>NTPC</h3>
+                    <p>Industrial projects related to thermal power requirements, rings, flanges, and turbine spare components.</p>
+                </div>
+            </div>
+
+            <!-- Sector 6: Third-Party Industrial Jobs -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sector-card">
+                    <div class="sector-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Third-Party Industrial Jobs</h3>
+                    <p>Undertaking contracted mechanical machining, fabrication, and job-work support for third-party industrial partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Values Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-5 reveal">
+            <span class="section-kicker">Company Values</span>
+            <h2 class="section-title">Core Values Guiding Our Work</h2>
+            <p class="section-copy">Our operations and client relationships are built on clear, practical principles that ensure reliable engineering execution.</p>
+        </div>
+
+        <div class="row g-4 reveal">
+            <!-- Value 1: Experience -->
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Experience</h3>
+                    <p>With roots dating back to <strong>1982</strong>, we bring decades of practical engineering and machining experience to every job.</p>
+                </div>
+            </div>
+
+            <!-- Value 2: Quality -->
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Quality</h3>
+                    <p>We focus on accurate dimensions, proper workmanship, and reliable engineering solutions that meet client expectations.</p>
+                </div>
+            </div>
+
+            <!-- Value 3: Responsibility -->
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Responsibility</h3>
+                    <p>Every project is handled with responsibility, care, and thorough attention to the required technical specifications.</p>
+                </div>
+            </div>
+
+            <!-- Value 4: Timely Delivery -->
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Timely Delivery</h3>
+                    <p>We understand the importance of deadlines and strive to complete and deliver work within the committed time schedule.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA & Contact Section -->
+<section class="section-padding pt-0">
+    <div class="container">
+        <div class="cta-banner reveal">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <h2>Discuss Your Engineering Requirement</h2>
+                    <p>Whether you require mechanical jobs executed as per drawing or sample, industrial components, or equipment support, reach out to our team today.</p>
+                    <a href="contact.html" class="btn-main">Contact Our Team <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="col-lg-5">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <small>Workshop &amp; Office</small>
+                            <span>Madhya Khalia (Kona More), Howrah - 711114</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <small>Email Address</small>
+                            <a href="mailto:chittaranjannaskar2015@gmail.com">chittaranjannaskar2015@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <small>Phone Number</small>
+                            <a href="tel:+919903258251">+91 9903258251</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Floating Widgets -->
+<div class="social-sticky" aria-label="Social media links">
+    <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/919903258251" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <a href="index.html">
+                    <img src="img/logo-foot.png" alt="MA KALI ENGINEERING WORKS" style="height: 100px;object-fit:contain;margin-bottom:15px">
+                </a>
+                <p>Industrial manufacturing, mechanical jobs, electrical motor work and maintenance requirements based on supplied specifications.</p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="manufacturing.html">Manufacturing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Manufacturing</h5>
+                <ul class="footer-links">
+                    <li><a href="manufacturing.html#railways">Railways</a></li>
+                    <li><a href="manufacturing.html#colliery">Colliery</a></li>
+                    <li><a href="manufacturing.html#ntpc">NTPC</a></li>
+                    <li><a href="manufacturing.html#electrical">Electrical</a></li>
+                    <li><a href="manufacturing.html#rubber">Rubber</a></li>
+                    <li><a href="manufacturing.html#cast-iron">Cast Iron</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li>
+                        <i class="fas fa-phone-alt me-2"></i>
+                        <a href="tel:+919903258251">+91 9903258251</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope me-2"></i>
+                        <a href="mailto:chittaranjannaskar2015@gmail.com">
+                            chittaranjannaskar2015@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        Madhya Khalia (Kona More),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Howrah - 711114
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">© 2026 MA KALI ENGINEERING WORKS. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('mainNavbar');
+    const collapseEl = document.getElementById('navbarNav');
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateNavbar(){
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+        backToTop.classList.toggle('show', window.scrollY > 300);
+    }
+    window.addEventListener('scroll', updateNavbar, {passive:true});
+    updateNavbar();
+
+    backToTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if(window.innerWidth < 992){
+                const bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
+                if(bsCollapse) bsCollapse.hide();
+            }
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('show');
+        });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
