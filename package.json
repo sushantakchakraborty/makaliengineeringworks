@@ -1,0 +1,14 @@
+{
+  "name": "makali-engineering-works",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MA KALI ENGINEERING WORKS official website and Nodemailer contact API",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "verify-smtp": "node verify-smtp.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

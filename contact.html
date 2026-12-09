@@ -476,6 +476,10 @@ a{text-decoration:none}
     opacity:1;
     pointer-events:auto;
 }
+.toast-custom.toast-error{
+    background:#5a131c;
+    border-color:#f87171;
+}
 
 /* Responsive */
 @media(max-width:991.98px){
@@ -639,7 +643,10 @@ a{text-decoration:none}
                     <h3 class="fw-bold mb-3" style="color:var(--primary);letter-spacing:-.5px;">Tell Us About Your Project</h3>
                     <p class="text-muted mb-4" style="font-size:.9rem;line-height:1.7;">Fill out the form below with your requirements or job specifications. Our technical engineering team will review and reply promptly.</p>
 
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+                        <div style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true">
+                            <input type="text" id="hpContactField" name="hp_check" tabindex="-1" autocomplete="new-password" value="">
+                        </div>
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
@@ -709,6 +716,7 @@ a{text-decoration:none}
                                         <i class="fab fa-whatsapp fs-5"></i> Send on WhatsApp
                                     </button>
                                 </div>
+                                <div id="formStatusMsg" class="alert mt-3 mb-0 d-none" role="status" aria-live="polite"></div>
                             </div>
                         </div>
                     </form>
@@ -924,10 +932,10 @@ a{text-decoration:none}
 
 <!-- Floating Feedback Toast -->
 <div id="feedbackToast" class="toast-custom" role="alert" aria-live="assertive" aria-atomic="true">
-    <i class="fas fa-check-circle text-success fs-4"></i>
+    <i id="toastIcon" class="fas fa-check-circle text-success fs-4"></i>
     <div>
-        <div class="fw-bold">Inquiry Sent Successfully!</div>
-        <div style="font-size:.82rem;color:#b2d5ed;">Thank you. Our engineering team will contact you shortly.</div>
+        <div id="toastTitle" class="fw-bold">Enquiry Sent Successfully!</div>
+        <div id="toastMessage" style="font-size:.82rem;color:#dceafa;">Thank you. Our engineering team will contact you shortly.</div>
     </div>
 </div>
 
@@ -1042,27 +1050,161 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-function handleContactSubmit(event){
-    event.preventDefault();
-    const btn = document.getElementById('submitBtn');
+let isSubmitting = false;
+let toastTimer = null;
+let btnResetTimer = null;
+
+function showFormFeedback(isSuccess, title, message){
     const toast = document.getElementById('feedbackToast');
-    const originalContent = btn.innerHTML;
+    const toastIcon = document.getElementById('toastIcon');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+    const statusBox = document.getElementById('formStatusMsg');
 
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Request...';
+    if (statusBox) {
+        statusBox.className = `alert mt-3 mb-0 ${isSuccess ? 'alert-success' : 'alert-danger'}`;
+        statusBox.textContent = message;
+    }
 
-    setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-check"></i> Inquiry Submitted';
-        document.getElementById('contactForm').reset();
-        
-        // Show feedback toast
+    if (toast && toastIcon && toastTitle && toastMessage) {
+        toast.classList.toggle('toast-error', !isSuccess);
+        toastIcon.className = isSuccess
+            ? 'fas fa-check-circle text-success fs-4'
+            : 'fas fa-exclamation-circle text-danger fs-4';
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
         toast.classList.add('show');
-        setTimeout(() => {
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
             toast.classList.remove('show');
+        }, 5500);
+    }
+}
+
+function getContactApiUrl(){
+    const host = window.location.hostname;
+    const port = window.location.port;
+    const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+    const isApacheOrSubdir = !port || port === '80' || window.location.pathname.toLowerCase().startsWith('/makaliengineeringworks/');
+    if (window.location.protocol === 'file:' || (isLocalHost && isApacheOrSubdir)) {
+        return 'http://localhost:3000/api/contact';
+    }
+    return '/api/contact';
+}
+
+async function handleContactSubmit(event){
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('submitBtn');
+    const fullNameEl = document.getElementById('fullName');
+    const companyNameEl = document.getElementById('companyName');
+    const phoneEl = document.getElementById('phoneNum');
+    const emailEl = document.getElementById('emailAddr');
+    const serviceCategoryEl = document.getElementById('serviceCategory');
+    const messageEl = document.getElementById('projectMessage');
+    const hpEl = document.getElementById('hpContactField');
+    const specTypeEl = document.querySelector('input[name="specType"]:checked');
+
+    const fullName = fullNameEl.value.trim();
+    const companyName = companyNameEl.value.trim();
+    const phone = phoneEl.value.trim();
+    const email = emailEl.value.trim();
+    const serviceCategory = serviceCategoryEl.value.trim();
+    const specStatus = specTypeEl ? specTypeEl.value.trim() : 'Not specified';
+    const message = messageEl.value.trim();
+    const hp_check = hpEl ? hpEl.value : '';
+
+    if (fullName.length < 2) {
+        showFormFeedback(false, 'Validation Error', 'Please enter your full name.');
+        fullNameEl.focus();
+        return;
+    }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!phone || !/^[+\d\s\-().]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+        showFormFeedback(false, 'Validation Error', 'Please enter a valid phone or mobile number.');
+        phoneEl.focus();
+        return;
+    }
+    if (!email || !/^[^\s@<>()[\]\\.,;:\s@"]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showFormFeedback(false, 'Validation Error', 'Please enter a valid email address.');
+        emailEl.focus();
+        return;
+    }
+    if (!serviceCategory) {
+        showFormFeedback(false, 'Validation Error', 'Please select a service or sector category.');
+        serviceCategoryEl.focus();
+        return;
+    }
+    if (message.length < 5) {
+        showFormFeedback(false, 'Validation Error', 'Please enter your project details or job scope.');
+        messageEl.focus();
+        return;
+    }
+
+    const originalContent = '<i class="fas fa-paper-plane"></i> Submit Inquiry / Request Quote';
+    if (btnResetTimer) {
+        clearTimeout(btnResetTimer);
+        btnResetTimer = null;
+    }
+
+    isSubmitting = true;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Enquiry...';
+
+    try {
+        const response = await fetch(getContactApiUrl(), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+                fullName,
+                companyName,
+                phone,
+                email,
+                serviceCategory,
+                specStatus,
+                message,
+                hp_check
+            })
+        });
+
+        const data = await response.json().catch(() => null);
+
+        if (response.ok && data && data.status === 'success') {
+            form.reset();
+            showFormFeedback(
+                true,
+                'Enquiry Sent Successfully!',
+                data.message || 'Thank you. Our engineering team will contact you shortly.'
+            );
+            btn.innerHTML = '<i class="fas fa-check"></i> Enquiry Sent';
+            btnResetTimer = setTimeout(() => {
+                btn.innerHTML = originalContent;
+            }, 3500);
+        } else {
+            const errMsg = (data && data.message)
+                ? data.message
+                : 'Unable to send your enquiry right now. Please try again later.';
+            showFormFeedback(false, 'Submission Failed', errMsg);
             btn.innerHTML = originalContent;
-        }, 4500);
-    }, 1000);
+        }
+    } catch (_) {
+        showFormFeedback(
+            false,
+            'Network Error',
+            'Unable to reach the server. Please check your connection or contact us at +91 9903258251.'
+        );
+        btn.innerHTML = originalContent;
+    } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+    }
 }
 
 function sendViaWhatsApp(){
